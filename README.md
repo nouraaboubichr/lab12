@@ -66,13 +66,6 @@ powershell -ExecutionPolicy Bypass -File scripts/reset_db.ps1
 Sous Git Bash/Linux : lancer bash scripts/benchmark.sh 10 pour un seul niveau, ou bash scripts/benchmark.sh pour tous les niveaux (24 scénarios, plusieurs dizaines de minutes).
 Le script teste chaque API séparément, réinitialise la table avant chaque scénario, collecte les statistiques Docker toutes les cinq secondes et produit un rapport HTML JMeter et un résumé summary.csv. Python 3 est nécessaire. Les résultats sont enregistrés dans results/ avec un horodatage.
 Sous Windows, exécuter les commandes JMeter individuelles et collecter Docker stats pendant les tests.
+<img width="849" height="340" alt="image" src="https://github.com/user-attachments/assets/64f37b71-9cae-465f-b372-43a739914903" />
+<img width="866" height="343" alt="image" src="https://github.com/user-attachments/assets/3169d84e-3358-4af3-b5d7-db892488b204" />
 
-## Mesures
-
-Le résumé contient le nombre de requêtes, moyenne (ms), P95, débit (requêtes/s), taux d'erreurs, CPU moyen et mémoire moyenne (MiB). Le débit correspond au nombre de requêtes divisé par la fenêtre réelle des échantillons. Les résultats de scénarios d'écriture agrègent POST, PUT et DELETE.
-Les objectifs du TP sont des cibles à vérifier, pas des résultats : moins de 200 ms pour GET à 10 utilisateurs, moins de 300 ms et 1 % d'erreurs pour les écritures à 50 utilisateurs, moins de 500 ms et 2 % d'erreurs à 200 utilisateurs.
-
-## Choix et limites
-
-Les trois conteneurs API disposent chacun de 0,5 CPU et 512 MiB. MySQL est partagé et les tests s'exécutent séquentiellement. Les stacks restent différentes (JPA/JVM, mysql2/Node, Eloquent/PHP). Laravel utilise le serveur PHP de développement avec quatre workers Linux, pas un serveur de production. Un benchmark sérieux doit répéter les mesures après chauffe, conserver les versions et la configuration de l'hôte, et éviter de conclure à partir d'une seule exécution. Les mots de passe Docker sont des identifiants de laboratoire, pas de production.
-Le projet inclut les sources, pas les dépendances téléchargées ou les images Docker préconstruites. Docker, Maven, JMeter et PHP n'étaient pas disponibles dans l'environnement de création : ni les builds ni les tests de charge n'ont été réellement exécutés. Aucun fichier de résultats inventé n'est fourni.
